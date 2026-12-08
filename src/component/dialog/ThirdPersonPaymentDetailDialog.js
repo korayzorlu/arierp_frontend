@@ -82,11 +82,36 @@ function ThirdPersonPaymentDetailDialog({...props}) {
                                 :
                                         null
                             :
-                                props.row.vpos_transaction
+                                props.row.vpos_transactions
                                 ?
-                                    <VPosThirdPersonPaymentAccordion obj={props.row.vpos_transaction}/>
+                                    props.row.vpos_transactions.length > 0
+                                    ?
+                                        props.row.vpos_transactions.map((transaction) => (
+                                            <VPosThirdPersonPaymentAccordion obj={transaction}/>
+                                        ))
+                                    :
+                                        <Grid container justifyContent="center" alignItems="center" style={{ minHeight: '200px' }}>
+                                                <Grid spacing={1} size={{xs:12,sm:12}}>
+                                                    <Stack spacing={2}>
+                                                        {/* <AddPartnerNoteAccordion/> */}
+                                                        <Typography variant='body2' sx={{color:'text.secondary',textAlign:'center'}}>
+                                                            <SubtitlesOffIcon sx={{fontSize:'64px',color:'text.secondary'}}></SubtitlesOffIcon>
+                                                        </Typography>
+                                                        <Typography variant='body2' sx={{color:'text.secondary',textAlign:'center'}}>
+                                                            Ödeme kaydı bulunmamaktadır.
+                                                        </Typography>
+                                                    </Stack>
+                                                </Grid>
+                                            </Grid>
                                 :
                                         null
+
+
+                                // props.row.vpos_transaction
+                                // ?
+                                //     <VPosThirdPersonPaymentAccordion obj={props.row.vpos_transaction}/>
+                                // :
+                                //         null
                                 
                         }
                         {/* {

@@ -88,14 +88,14 @@ function VposThirdPersons() {
                                 }}
                                 sx={{textAlign: 'left', pl:0,pr:0}}
                                 >
-                                    {params.row.vpos_transaction.name}
+                                    {params.value}
                                 </Button>
                             :
                                 params.row.is_customer_sent && params.row.status !== "cleared"
                                 ?
                                     <Stack spacing={2}>
                                         <Grid container>
-                                            {params.row.vpos_transaction.name}
+                                            {params.value}
                                         </Grid>
                                         <Grid container>
                                             <Chip
@@ -109,7 +109,7 @@ function VposThirdPersons() {
                                         
                                     </Stack>
                                 :
-                                    params.row.vpos_transaction.name
+                                    params.value
                         }
                         
                     </Stack>

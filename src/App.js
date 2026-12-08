@@ -224,11 +224,13 @@ function App() {
   const { forceReset } = useIdleTimer({
     onIdle: () => dispatch(setIdleWarningDialog(true)),
     onLogout: async () => {
-      dispatch(setIdleWarningDialog(false));
-      try {
-        await dispatch(logoutAuth()).unwrap();
-      } catch (error) { }
-      navigate('/auth/login');
+      if(process.env.REACT_APP_API_URL !== "http://localhost:8000/api"){
+        dispatch(setIdleWarningDialog(false));
+        try {
+          await dispatch(logoutAuth()).unwrap();
+        } catch (error) { }
+        navigate('/auth/login');
+      }
     },
   });
 
