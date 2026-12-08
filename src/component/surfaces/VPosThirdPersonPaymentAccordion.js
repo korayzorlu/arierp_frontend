@@ -35,7 +35,7 @@ function VPosThirdPersonPaymentAccordion(props) {
     };
     
     return (
-        <Accordion expanded={true} onChange={handleAccordionChange}>
+        <Accordion expanded={edit ? true : expanded} onChange={handleAccordionChange}>
             <AccordionSummary
             expandIcon={<ExpandMoreIcon />}
             >
@@ -103,6 +103,12 @@ function VPosThirdPersonPaymentAccordion(props) {
                     </Typography>
                     <Typography>
                         {props.obj.contract_code || "00000"} No'lu sözleşme, {props.obj.customer_name || ""} adına yapılan ödeme.
+                    </Typography>
+                    <Typography color='primary'>
+                        Ödeme ID
+                    </Typography>
+                    <Typography>
+                        {props.obj.ext_transaction_id}
                     </Typography>
                 </Stack>
             </AccordionDetails>
