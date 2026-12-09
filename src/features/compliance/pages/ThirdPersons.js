@@ -13,7 +13,7 @@ import WarningIcon from '@mui/icons-material/Warning';
 import { Link } from 'react-router-dom';
 import SelectHeaderFilter from 'component/table/SelectHeaderFilter';
 import ThirdPersonStatusDialog from 'component/dialog/ThirdPersonStatusDialog';
-import { setExportDialog, setThirdPersonCustomerDialog, setThirdPersonDocumentDialog, setThirdPersonFormDocumentDialog, setThirdPersonPaymentDetailDialog, setThirdPersonStatusDialog } from 'store/slices/notificationSlice';
+import { setExportDialog, setThirdPersonCustomerDialog, setThirdPersonDocumentDetailDialog, setThirdPersonDocumentDialog, setThirdPersonFormDocumentDetailDialog, setThirdPersonFormDocumentDialog, setThirdPersonPaymentDetailDialog, setThirdPersonStatusDialog } from 'store/slices/notificationSlice';
 import DoDisturbAltIcon from '@mui/icons-material/DoDisturbAlt';
 import ThirdPersonDetailPanel from '../components/ThirdPersonDetailPanel';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
@@ -33,6 +33,8 @@ import { fetchExportProcess } from 'store/slices/processSlice';
 import DownloadIcon from '@mui/icons-material/Download';
 import DoDisturbOnIcon from '@mui/icons-material/DoDisturbOn';
 import ThirdPersonFormDocumentDialog from 'component/dialog/ThirdPersonDocumentFormDialog';
+import ThirdPersonDocumentDetailDialog from 'component/dialog/ThirdPersonDocumentDetailDialog';
+import ThirdPersonDocumentFormDetailDialog from 'component/dialog/ThirdPersonDocumentFormDetailDialog';
 
 function ThirdPersons() {
     const {dark,user} = useSelector((store) => store.auth);
@@ -246,17 +248,30 @@ function ThirdPersons() {
                         :     
                             params.value.length > 0
                             ?   
-                                <>
-                                    <Link to={`${process.env.REACT_APP_BACKEND_URL}${params.value[0].url}`} target="_blank" component="a" sx={{ textDecoration: 'underline' }}>
-                                        <IconButton
-                                        color='opposite'
-                                        size='small'
-                                        >
-                                            <AttachFileRoundedIcon />
-                                        </IconButton>
-                                    </Link>
-                                    {params.value[0].label}
-                                </>
+                                // <>
+                                //     <Link to={`${process.env.REACT_APP_BACKEND_URL}${params.value[0].url}`} target="_blank" component="a" sx={{ textDecoration: 'underline' }}>
+                                //         <IconButton
+                                //         color='opposite'
+                                //         size='small'
+                                //         >
+                                //             <AttachFileRoundedIcon />
+                                //         </IconButton>
+                                //     </Link>
+                                //     {params.value[0].label}
+                                // </>
+                                <Button
+                                key={params.value.id}
+                                variant='contained'
+                                color={dark ? "mars" : "mars"}
+                                endIcon={<VisibilityIcon />}
+                                size='small'
+                                onClick={() => {
+                                    dispatch(setThirdPersonDocumentDetailDialog(true));
+                                    setSelectedRow(params.row);
+                                }}
+                                >
+                                    Belge Detayı
+                                </Button>
                             :   
                                 params.row.status === "need_document"
                                 ?
@@ -290,17 +305,30 @@ function ThirdPersons() {
                         :     
                             params.value.length > 0
                             ?   
-                                <>
-                                    <Link to={`${process.env.REACT_APP_BACKEND_URL}${params.value[0].url}`} target="_blank" component="a" sx={{ textDecoration: 'underline' }}>
-                                        <IconButton
-                                        color='opposite'
-                                        size='small'
-                                        >
-                                            <AttachFileRoundedIcon />
-                                        </IconButton>
-                                    </Link>
-                                    {params.value[0].label}
-                                </>
+                                // <>
+                                //     <Link to={`${process.env.REACT_APP_BACKEND_URL}${params.value[0].url}`} target="_blank" component="a" sx={{ textDecoration: 'underline' }}>
+                                //         <IconButton
+                                //         color='opposite'
+                                //         size='small'
+                                //         >
+                                //             <AttachFileRoundedIcon />
+                                //         </IconButton>
+                                //     </Link>
+                                //     {params.value[0].label}
+                                // </>
+                                <Button
+                                key={params.value.id}
+                                variant='contained'
+                                color={dark ? "mars" : "mars"}
+                                endIcon={<VisibilityIcon />}
+                                size='small'
+                                onClick={() => {
+                                    dispatch(setThirdPersonFormDocumentDetailDialog(true));
+                                    setSelectedRow(params.row);
+                                }}
+                                >
+                                    Form Detayı
+                                </Button>
                             :   
                                 <Button
                                 key={params.row.id}
@@ -381,9 +409,15 @@ function ThirdPersons() {
             row={selectedRow}
             finalEvent={() => dispatch(fetchThirdPersons({activeCompany,params:thirdPersonsParams})).unwrap()}
             />
+            <ThirdPersonDocumentDetailDialog
+            row={selectedRow}
+            />
             <ThirdPersonFormDocumentDialog
             row={selectedRow}
             finalEvent={() => dispatch(fetchThirdPersons({activeCompany,params:thirdPersonsParams})).unwrap()}
+            />
+            <ThirdPersonDocumentFormDetailDialog
+            row={selectedRow}
             />
             <ThirdPersonPaymentDetailDialog
             row={selectedRow}

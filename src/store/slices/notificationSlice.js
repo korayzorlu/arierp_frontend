@@ -44,7 +44,9 @@ const initialState = {
     thirdPersonCustomerDialog: false,
     thirdPersonDialog: false,
     thirdPersonDocumentDialog: false,
+    thirdPersonDocumentDetailDialog: false,
     thirdPersonFormDocumentDialog: false,
+    thirdPersonFormDocumentDetailDialog: false,
     thirdPersonPaymentDetailDialog: false,
     thirdPersonStatusDialog: false,
     tradeTransactionDialog: false,
@@ -177,8 +179,14 @@ const notificationSlice = createSlice({
         setThirdPersonDocumentDialog: (state,action) => {
             state.thirdPersonDocumentDialog = action.payload;
         },
+        setThirdPersonDocumentDetailDialog: (state,action) => {
+            state.thirdPersonDocumentDetailDialog = action.payload;
+        },
         setThirdPersonFormDocumentDialog: (state,action) => {
             state.thirdPersonFormDocumentDialog = action.payload;
+        },
+        setThirdPersonFormDocumentDetailDialog: (state,action) => {
+            state.thirdPersonFormDocumentDetailDialog = action.payload;
         },
         setThirdPersonPaymentDetailDialog: (state,action) => {
             state.thirdPersonPaymentDetailDialog = action.payload;
@@ -281,7 +289,9 @@ export const {
     setThirdPersonStatusDialog,
     setThirdPersonCustomerDialog,
     setThirdPersonDocumentDialog,
+    setThirdPersonDocumentDetailDialog,
     setThirdPersonFormDocumentDialog,
+    setThirdPersonFormDocumentDetailDialog,
     setThirdPersonPaymentDetailDialog,
     setThirdPersonDialog,
     setTrialBalanceTransactionDialog,
