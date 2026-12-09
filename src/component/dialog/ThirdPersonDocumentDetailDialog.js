@@ -65,8 +65,12 @@ function ThirdPersonDocumentDetailDialog({...props}) {
                         endIcon={<AttachFileRoundedIcon />}
                         size='small'
                         onClick={() => {window.open(process.env.REACT_APP_BACKEND_URL + props.row?.third_person_documents?.[0]?.url, '_blank', 'noopener,noreferrer')}}
+                        sx={{ minWidth: 0 }}
+                        title={props.row?.third_person_documents?.[0]?.label || "Dosya"}
                         >
-                            {props.row?.third_person_documents?.[0]?.label || "Dosya"}
+                            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>
+                                {props.row?.third_person_documents?.[0]?.label || "Dosya"}
+                            </span>
                         </Button>
                         <Typography color='primary'>
                             Yükleme Tarihi
