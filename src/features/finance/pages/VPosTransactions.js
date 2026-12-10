@@ -16,6 +16,8 @@ import { Chip } from '@mui/material';
 import BlockIcon from '@mui/icons-material/Block';
 import QuestionMarkIcon from '@mui/icons-material/QuestionMark';
 import PendingIcon from '@mui/icons-material/Pending';
+import VPosTransactionDetailPanel from '../components/VPosTransactionDetailPanel';
+import VPosStatusFilter from 'component/table/filter/VPosStatusFilter';
 
 function VPosTransactions() {
     const {activeCompany} = useSelector((store) => store.organization);
@@ -63,8 +65,8 @@ function VPosTransactions() {
                     "WEB"
             )
         },
-        { field: 'taksit_no', headerName: 'Taksit No', width: 90,cellClassName: 'textRight' },
-        { field: 'status', headerName: 'Durum', width: 200,
+        //{ field: 'taksit_no', headerName: 'Taksit No', width: 90,cellClassName: 'textRight' },
+        { field: 'vpos_status', headerName: 'Durum', width: 200,
             renderCell: (params) => (
                 <Chip
                 key={params.row.uuid}
@@ -75,18 +77,19 @@ function VPosTransactions() {
                 size='small'
                 sx={{border:'none'}}
                 />
-            )
+            ),
+            renderHeaderFilter: (params) => (<VPosStatusFilter {...params}/>)
         },
         { field: 'kart_sahibi_ad_soyad', headerName: 'Ödemeyi Yapan', width: 200 },
         { field: 'ad', headerName: 'Müşteri Adı', width: 200 },
         { field: 'soyad', headerName: 'Müşteri Soyadı', width: 200 },
-        { field: 'contract_code', headerName: 'Kira Planı', width: 90 },
-        { field: 'paid_amount', headerName: 'Tutar', width:160, type: 'number', renderHeaderFilter: () => null,
+        //{ field: 'contract_code', headerName: 'Kira Planı', width: 90 },
+        { field: 'total_paid_amount', headerName: 'Tutar', width:160, type: 'number', renderHeaderFilter: () => null,
             valueFormatter: (value) => new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2,maximumFractionDigits: 2,}).format(value)
         },
         { field: 'currency', headerName: 'PB', width: 90 },
-        { field: 'response_message', headerName: 'Yanıt Mesajı', width: 200 },
-        { field: 'last_error', headerName: 'Hata Mesajı', width: 200 },
+        //{ field: 'response_message', headerName: 'Yanıt Mesajı', width: 200 },
+        //{ field: 'last_error', headerName: 'Hata Mesajı', width: 200 },
     ]
 
     return (
@@ -118,6 +121,9 @@ function VPosTransactions() {
             headerFilters={true}
             //noDownloadButton
             apiRef={apiRef}
+            getDetailPanelHeight={() => "auto"}
+            getDetailPanelContent={(params) => {return(<VPosTransactionDetailPanel uuid={params.row.uuid} rows={params.row.vpos_transactions}></VPosTransactionDetailPanel>)}}
+
             />
             <ExportDialog
             handleClose={() => dispatch(setExportDialog(false))}
