@@ -352,7 +352,7 @@ function TomorrowPartners() {
             risk_status="tomorrow_partners"
             project={project}
             text="Tabloda yer alan kişilere, sistemde kayıtlı telefon numaraları üzerinden gecikme hatırlatması için kısa mesaj gönderilecektir."
-            example={`Değerli müşterimiz, {{proje}} projesinde bulunan sözleşmelerinizin ${getTomorrowDateString()} tarihli taksit ödemenizi hatırlatmak isteriz. ${project === 'kizilbuk' || project === 'kasaba' ? "Ödemelerinizi online sistemden kontrol edip ödeme yapabilirsiniz. " : ""}ÖDEME YAPILDIYSA MESAJI DİKKATE ALMAYINIZ. Arı Finansal Kiralama(İletişim: 4447680/rig@arileasing.com.tr)Mernis No: 0147005285500018`}
+            example={`Değerli müşterimiz, {{proje}} projesinde bulunan sözleşmelerinizin ${getTomorrowDateString()} tarihli taksit ödemenizi hatırlatmak isteriz. ${project === 'kizilbuk' || project === 'kasaba' ? "Ödemelerinizi online sistemden kontrol edip ödeme yapabilirsiniz." : ""} Ödemelerin vade tarihinde gerçekleştirilmemesi durumunda, gecikmeye bağlı olarak takip ve tahsil gideri oluşacağını bilgilerinize sunarız. ÖDEME YAPILDIYSA MESAJI DİKKATE ALMAYINIZ. Arı Finansal Kiralama(İletişim: 4447680/rig@arileasing.com.tr)Mernis No: 0147005285500018`}
             />
             <PartnerNoteDialog/>
         </PanelContent>
